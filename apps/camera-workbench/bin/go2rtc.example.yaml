@@ -1,0 +1,15 @@
+api:
+  listen: ":1984"
+
+rtsp:
+  listen: ":8554"
+
+ffmpeg:
+  bin: "./ffmpeg.exe"
+
+streams:
+  deepak_cam:
+    - xiaomi://USER_ID:REGION@192.168.0.101?did=452362411&model=chuangmi.camera.ipc019
+
+xiaomi:
+  "USER_ID": "V1:YOUR_GO2RTC_XIAOMI_TOKEN"
