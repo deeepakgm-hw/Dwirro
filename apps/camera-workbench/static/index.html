@@ -159,3 +159,26 @@
           </div>
 
           <div id="viewport-box" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000000;border:1px solid #2A2A2A">
+            <iframe id="stream-frame" src="about:blank" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;" allow="autoplay; microphone"></iframe>
+            <pre id="rtsp-sdp-box" class="mono" style="display:none;position:absolute;inset:0;margin:0;padding:24px;background:#050505;color:#FFFFFF;font-size:12px;line-height:1.65;overflow:auto;max-height:none;border:0;"></pre>
+            <div class="mono" style="position:absolute;top:16px;left:18px;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;color:#FFFFFF;background:rgba(0,0,0,0.55);padding:4px 10px;border-radius:999px;pointer-events:none">
+              <span class="led" style="background:#FF5A4D;box-shadow:0 0 10px #FF5A4DAA"></span>LIVE
+            </div>
+            <div class="mono" style="position:absolute;bottom:12px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.08em;color:#D4D4D4;pointer-events:none;text-shadow:0 1px 4px #000">
+              <span>deepak_cam</span>
+              <span>H265 · PCMA/16000</span>
+              <span id="live-clock">--:--:--</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;padding:0 6px;align-items:center">
+            <button id="btn-record" class="btn" onclick="toggleRecord()">
+              <span id="rec-dot" class="led"></span>
+              <span id="rec-lbl">Record</span>
+            </button>
+            <button id="btn-cam-mic" class="btn" onclick="toggleCamMic()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+              <span id="cam-mic-lbl">Cam Mic: Muted</span>
+            </button>
+            <button id="btn-talk" class="btn" onclick="toggleTalk()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
