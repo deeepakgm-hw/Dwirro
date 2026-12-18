@@ -458,3 +458,23 @@ async def api_agent_chat(payload: AgentChatPayload):
         api_miio_ptz(PtzPayload(direction="right"))
         await asyncio.sleep(0.5)
         api_miio_ptz(PtzPayload(direction="stop"))
+        action = "ptz:right"
+        reply = "Panning right for you."
+    elif any(k in low for k in ["look up", "tilt up"]):
+        api_miio_ptz(PtzPayload(direction="up"))
+        await asyncio.sleep(0.4)
+        api_miio_ptz(PtzPayload(direction="stop"))
+        action = "ptz:up"
+        reply = "Tilting up."
+    elif any(k in low for k in ["look down", "tilt down"]):
+        api_miio_ptz(PtzPayload(direction="down"))
+        await asyncio.sleep(0.4)
+        api_miio_ptz(PtzPayload(direction="stop"))
+        action = "ptz:down"
+        reply = "Tilting down."
+    elif "patrol" in low or "sweep" in low:
+        await api_robot_patrol()
+        action = "patrol"
+        reply = "All done! I just finished a patrol sweep around the room."
+    elif "sleep" in low or "power off" in low:
+        api_miio_set_prop(PropSetPayload(key="power", value="off"))
