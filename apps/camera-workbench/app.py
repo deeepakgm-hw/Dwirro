@@ -198,3 +198,23 @@ async def api_status():
         },
         "miio_probe": probe,
         "go2rtc": go2rtc_info,
+    }
+
+
+@app.get("/api/probe/ports")
+def api_probe_ports():
+    cfg = load_config()
+    ports = [21, 22, 23, 80, 443, 554, 1935, 5000, 8000, 8080, 8443, 8554, 54321]
+    results = []
+    for p in ports:
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.settimeout(0.4)
+        try:
+            is_open = s.connect_ex((cfg["ip"], p)) == 0
+            results.append({"port": p, "open": is_open})
+        except Exception:
+            results.append({"port": p, "open": False})
+        finally:
+            s.close()
+    return {"ip": cfg["ip"], "ports": results}
+
