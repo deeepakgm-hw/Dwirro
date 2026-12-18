@@ -1,0 +1,2 @@
+# Empty config to isolate Quick Tunnel from user ~/.cloudflared/config.yml
+{}
