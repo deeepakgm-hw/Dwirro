@@ -665,3 +665,26 @@
         const producers = d.go2rtc?.streams?.deepak_cam?.producers || [];
         const rxBytes = producers.reduce((acc, p) => acc + (p.bytes_recv || 0), 0);
         document.getElementById('led-cs2').className = 'led ' + (producers.length > 0 ? 'ok' : 'err');
+        document.getElementById('bw-lbl').textContent = `go2rtc v1.11.0 · cs2+udp · ${(rxBytes / (1024*1024)).toFixed(1)} MB`;
+      } catch (e) {}
+    }
+
+    async function probeRtsp() {
+      const r = await fetch('/api/probe/rtsp');
+      const d = await r.json();
+      const txt = d.sdp_raw || JSON.stringify(d, null, 2);
+      document.getElementById('rtsp-out').textContent = txt;
+      document.getElementById('rtsp-sdp-box').textContent = txt;
+    }
+
+    async function scanPorts() {
+      const el = document.getElementById('port-note').querySelector('span:last-child');
+      el.textContent = 'Scanning TCP ports on camera...';
+      const r = await fetch('/api/probe/ports');
+      const d = await r.json();
+      const open = d.ports.filter(p => p.open).map(p => p.port);
+      el.textContent = open.length
+        ? `Open TCP ports: ${open.join(', ')}`
+        : 'All 13 scanned TCP ports closed on stock firmware. A root shell needs the UART pads.';
+    }
+
