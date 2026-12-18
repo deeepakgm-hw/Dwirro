@@ -619,3 +619,26 @@
 
     async function speakToCam() {
       const inp = document.getElementById('tts-input');
+      const st = document.getElementById('tts-status');
+      const voice = document.getElementById('voice-select').value;
+      const text = inp.value.trim();
+      if (!text) return;
+      st.textContent = 'Synthesizing neural voice → camera speaker...';
+      try {
+        const r = await fetch('/api/audio/speak', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, voice })
+        });
+        const d = await r.json();
+        st.textContent = d.ok ? `Played (${d.voice}): "${d.spoken}"` : `Error: ${d.detail || JSON.stringify(d)}`;
+      } catch (e) {
+        st.textContent = 'Error: ' + e;
+      }
+    }
+
+    async function copyRtsp() {
+      const txt = document.getElementById('rtsp-url-box').textContent.trim();
+      await navigator.clipboard.writeText(txt);
+      const btn = document.getElementById('btn-copy-rtsp');
+      btn.textContent = 'Copied!';
