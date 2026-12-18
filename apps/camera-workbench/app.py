@@ -298,3 +298,23 @@ def api_miio_command(payload: MiioCommandPayload):
         return {"ok": True, "method": payload.method, "result": res}
     except Exception as e:
         raise HTTPException(status_code=502, detail=str(e))
+
+
+@app.post("/api/miio/ptz")
+def api_miio_ptz(payload: PtzPayload):
+    dev = get_miio_device()
+    dir_map = {"stop": 0, "left": 1, "right": 2, "up": 3, "down": 4}
+    if payload.direction not in dir_map:
+        raise HTTPException(status_code=400, detail=f"Unsupported direction: {payload.direction}")
+    code = dir_map[payload.direction]
+    try:
+        res = dev.raw_command("set_motor", {"operation": code})
+        return {"ok": True, "method": "set_motor", "operation": code, "result": res}
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=str(e))
+
+
+async def _record_worker(out_path: Path):
+    cfg = load_config()
+    url = f"{cfg['go2rtc_url']}/api/stream.mp4?src={cfg['stream_name']}"
+    try:
