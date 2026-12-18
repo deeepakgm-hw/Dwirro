@@ -518,3 +518,23 @@ async def api_agent_chat(payload: AgentChatPayload):
                     "content": (
                         "You are Deepak's friendly, warm, intelligent smart-camera voice assistant "
                         "(like ChatGPT Voice / Google Assistant). Keep every reply natural, conversational, "
+                        "and brief (1-3 short sentences, plain spoken text with no markdown or emojis) "
+                        "because it will be spoken aloud on the camera's speaker. You can also pan/tilt, "
+                        "patrol, toggle night vision, light, or sleep when asked."
+                    ),
+                },
+                *agent_history[-6:],
+            ]
+            try:
+                from urllib.parse import quote
+                sys_prompt = (
+                    "You are Deepak's friendly, warm smart-camera voice assistant "
+                    "(like ChatGPT Voice / Google Assistant). Reply naturally in 1-2 short spoken sentences "
+                    "with plain text (no markdown or emojis)."
+                )
+                async with httpx.AsyncClient(timeout=12.0) as client:
+                    pr = await client.get(
+                        f"https://text.pollinations.ai/{quote(text)}",
+                        params={"system": sys_prompt},
+                    )
+                if pr.status_code == 200 and pr.text.strip():
