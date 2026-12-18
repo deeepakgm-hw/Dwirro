@@ -642,3 +642,26 @@
       await navigator.clipboard.writeText(txt);
       const btn = document.getElementById('btn-copy-rtsp');
       btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy URL', 1500);
+    }
+
+    async function refreshStatus() {
+      try {
+        const r = await fetch('/api/status');
+        const d = await r.json();
+        document.getElementById('hd-ip').textContent = d.config.ip;
+        document.getElementById('hd-rtt').textContent = d.miio_probe.online ? `${d.miio_probe.rtt_ms} ms` : 'offline';
+        document.getElementById('hd-led').className = 'led ' + (d.miio_probe.online ? 'ok' : 'err');
+        document.getElementById('led-miio').className = 'led ' + (d.miio_probe.online ? 'ok' : 'err');
+        document.getElementById('led-go2rtc').className = 'led ' + (d.go2rtc.online ? 'ok' : 'err');
+
+        document.getElementById('sp-ip').textContent = d.config.ip;
+        document.getElementById('sp-did').textContent = d.config.did;
+        document.getElementById('sp-mac').textContent = d.config.mac;
+        document.getElementById('sp-model').textContent = d.config.model;
+        document.getElementById('sp-stream').textContent = d.config.stream_name;
+        document.getElementById('sp-token').textContent = d.config.has_token ? '•••••••••••••••• (set)' : 'not set';
+
+        const producers = d.go2rtc?.streams?.deepak_cam?.producers || [];
+        const rxBytes = producers.reduce((acc, p) => acc + (p.bytes_recv || 0), 0);
+        document.getElementById('led-cs2').className = 'led ' + (producers.length > 0 ? 'ok' : 'err');
