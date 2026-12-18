@@ -218,3 +218,23 @@ def api_probe_ports():
             s.close()
     return {"ip": cfg["ip"], "ports": results}
 
+
+@app.get("/api/probe/rtsp")
+def api_probe_rtsp():
+    cfg = load_config()
+    rtsp_url = f"rtsp://127.0.0.1:{cfg['rtsp_port']}/{cfg['stream_name']}"
+    try:
+        s = socket.create_connection(("127.0.0.1", cfg["rtsp_port"]), timeout=6.0)
+        req = (
+            f"DESCRIBE {rtsp_url} RTSP/1.0\r\n"
+            f"CSeq: 1\r\n"
+            f"Accept: application/sdp\r\n\r\n"
+        ).encode()
+        s.sendall(req)
+        resp = s.recv(4096).decode(errors="replace")
+        s.close()
+        return {"ok": "200 OK" in resp, "rtsp_url": rtsp_url, "sdp_raw": resp}
+    except Exception as e:
+        return {"ok": False, "rtsp_url": rtsp_url, "error": str(e)}
+
+
