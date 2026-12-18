@@ -538,3 +538,23 @@ async def api_agent_chat(payload: AgentChatPayload):
                         params={"system": sys_prompt},
                     )
                 if pr.status_code == 200 and pr.text.strip():
+                    reply = pr.text.strip()
+                    agent_history.append({"role": "assistant", "content": reply})
+                    action = "gpt_voice"
+            except Exception:
+                reply = None
+
+            if not reply:
+                action = "local_fallback"
+                reply = f"I'm here and ready! You can ask me to look around, patrol, or chat anytime."
+
+    await api_audio_speak(SpeakPayload(text=reply, voice=payload.voice))
+    return {"ok": True, "action": action, "reply": reply, "voice": payload.voice}
+
+
+@app.post("/api/robot/key")
+def api_robot_save_key(payload: RobotKeyPayload):
+    cfg = load_config()
+    cfg["gemini_api_key"] = payload.gemini_api_key.strip()
+    save_config(cfg)
+    return {"saved": True, "has_key": bool(cfg["gemini_api_key"])}
