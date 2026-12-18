@@ -178,3 +178,23 @@ async def api_status():
     probe = miio_hello(cfg["ip"])
     go2rtc_info = {"online": False, "streams": {}}
     try:
+        async with httpx.AsyncClient(timeout=2.0) as client:
+            r = await client.get(f"{cfg['go2rtc_url']}/api/streams")
+            if r.status_code == 200:
+                go2rtc_info = {"online": True, "streams": r.json()}
+    except Exception as e:
+        go2rtc_info["error"] = str(e)
+
+    return {
+        "config": {
+            "ip": cfg["ip"],
+            "did": cfg["did"],
+            "mac": cfg["mac"],
+            "model": cfg["model"],
+            "stream_name": cfg["stream_name"],
+            "go2rtc_url": cfg["go2rtc_url"],
+            "rtsp_url": f"rtsp://127.0.0.1:{cfg['rtsp_port']}/{cfg['stream_name']}",
+            "has_token": len((cfg.get("token") or "").strip()) == 32,
+        },
+        "miio_probe": probe,
+        "go2rtc": go2rtc_info,
