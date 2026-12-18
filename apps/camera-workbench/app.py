@@ -358,3 +358,23 @@ async def api_record_start():
 async def api_record_stop():
     record_state["active"] = False
     t = record_state.get("task")
+    if t and not t.done():
+        t.cancel()
+        try:
+            await t
+        except asyncio.CancelledError:
+            pass
+    return {"ok": True, "active": False, "file": record_state["file"], "bytes": record_state["bytes"]}
+
+
+@app.get("/api/audio/tts.mp3")
+def api_audio_tts_mp3():
+    mp3_path = BASE_DIR / "tts_out.mp3"
+    if not mp3_path.exists():
+        raise HTTPException(status_code=404, detail="No TTS audio generated yet.")
+    return FileResponse(mp3_path, media_type="audio/mpeg")
+
+
+@app.get("/api/audio/tts.wav")
+def api_audio_tts_wav():
+    wav_path = BASE_DIR / "tts_out.wav"
