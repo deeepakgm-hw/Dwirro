@@ -688,3 +688,26 @@
         : 'All 13 scanned TCP ports closed on stock firmware. A root shell needs the UART pads.';
     }
 
+    async function loadProps() {
+      try {
+        const r = await fetch('/api/miio/props');
+        const d = await r.json();
+        if (!d.ok) return;
+        currentProps = d.props;
+
+        // Header Awake/Sleep segmented control
+        const isOn = currentProps.power === 'on';
+        document.getElementById('btn-awake').className = isOn ? 'on' : '';
+        document.getElementById('btn-awake').setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        document.getElementById('btn-sleep').className = !isOn ? 'on' : '';
+        document.getElementById('btn-sleep').setAttribute('aria-pressed', !isOn ? 'true' : 'false');
+
+        // Switchboard tiles
+        document.querySelectorAll('#switch-grid .tile').forEach(tile => {
+          const k = tile.getAttribute('data-key');
+          const v = currentProps[k] || '--';
+          const active = v === 'on';
+          tile.className = 'tile' + (active ? ' on' : '');
+          tile.setAttribute('aria-checked', active ? 'true' : 'false');
+          tile.querySelector('.s').textContent = String(v).toUpperCase();
+        });
