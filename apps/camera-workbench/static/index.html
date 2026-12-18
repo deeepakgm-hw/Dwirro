@@ -527,3 +527,26 @@
     async function runPatrol() {
       document.getElementById('robot-out').textContent = 'Running patrol sweep (left → right → center)...';
       const r = await fetch('/api/robot/patrol', { method: 'POST' });
+      const d = await r.json();
+      document.getElementById('robot-out').textContent = JSON.stringify(d, null, 2);
+    }
+
+    async function robotLook() {
+      const prompt = document.getElementById('robot-prompt').value.trim();
+      document.getElementById('robot-out').textContent = 'Capturing frame & asking Gemini Vision...';
+      const r = await fetch('/api/robot/look', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, speak: true })
+      });
+      const d = await r.json();
+      document.getElementById('robot-out').textContent = JSON.stringify(d, null, 2);
+      if (d.ok) {
+        const img = document.getElementById('snapshot-img');
+        const emp = document.getElementById('snapshot-empty');
+        img.onload = () => { img.style.display = 'block'; emp.style.display = 'none'; };
+        img.src = '/api/robot/snapshot?_t=' + Date.now();
+      }
+    }
+
+    function startVoiceAgent() {
