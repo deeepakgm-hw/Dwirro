@@ -12,3 +12,6 @@ Integrates Xiaomi `chuangmi.camera.ipc019` (`4.0.9_0426`) into Dwirro as a physi
 ## Setup
 1. Copy `config.example.json` to `config.json` and set your 32-char `miIO` token.
 2. Place `go2rtc_windows_amd64.exe` and `ffmpeg.exe` in `bin/`.
+3. Copy `bin/go2rtc.example.yaml` to `bin/go2rtc.yaml` and link your Xiaomi account.
+4. Run `Start_MiCam_Workbench.bat` or `Start_Public_Tunnel.bat`.
+
