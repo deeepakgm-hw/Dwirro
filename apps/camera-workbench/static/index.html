@@ -435,3 +435,26 @@
     function applyIframeMute() {
       try {
         const frame = document.getElementById('stream-frame');
+        const doc = frame.contentDocument || frame.contentWindow?.document;
+        const vid = doc?.querySelector('video');
+        if (vid) {
+          vid.muted = camMicMuted;
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function toggleCamMic() {
+      camMicMuted = !camMicMuted;
+      const btn = document.getElementById('btn-cam-mic');
+      const lbl = document.getElementById('cam-mic-lbl');
+      btn.className = camMicMuted ? 'btn' : 'btn pri';
+      lbl.textContent = camMicMuted ? 'Cam Mic: Muted' : 'Cam Mic: Live';
+      if (!applyIframeMute()) {
+        reloadStream();
+      }
+    }
+
+    function toggleTalk() {
+      talkEnabled = !talkEnabled;
