@@ -44,3 +44,26 @@
     }
     .btn:hover { background: #1F1F1F; border-color: #FFFFFF; }
     .btn.pri { background: #FFFFFF; border-color: #FFFFFF; color: #000000; font-weight: 600; }
+    .btn.pri:hover { background: #D4D4D4; }
+    .seg { display: inline-flex; border: 1px solid #3A3A3A; border-radius: 999px; padding: 3px; background: #000000; gap: 2px; }
+    .seg button {
+      min-height: 38px;
+      min-width: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #A3A3A3;
+      font: 500 13px 'Inter', sans-serif;
+      transition: background .15s, color .15s;
+    }
+    .seg button.on { background: #FFFFFF; color: #0A0A0A; }
+    .led { width: 9px; height: 9px; border-radius: 50%; background: #3A3A3A; display: inline-block; flex: none; }
+    .led.on, .led.ok { background: #FFFFFF; box-shadow: 0 0 10px #FFFFFF66; }
+    .led.err { background: #FF5A4D; box-shadow: 0 0 10px #FF5A4D66; }
+    .tile {
+      min-height: 92px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #2A2A2A;
+      background: #000000;
