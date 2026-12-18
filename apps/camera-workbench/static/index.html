@@ -780,3 +780,28 @@
 
     async function sendRawRpc() {
       const method = document.getElementById('rpc-method').value.trim();
+      let params = [];
+      try {
+        params = JSON.parse(document.getElementById('rpc-params').value || '[]');
+      } catch (e) {
+        document.getElementById('rpc-out').textContent = 'Invalid JSON params: ' + e;
+        return;
+      }
+      const r = await fetch('/api/miio/command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ method, params })
+      });
+      const d = await r.json();
+      document.getElementById('rpc-out').textContent = JSON.stringify(d, null, 2);
+    }
+
+    setTransport('webrtc');
+    refreshStatus();
+    refreshRecordStatus();
+    probeRtsp();
+    loadProps();
+    setInterval(() => { refreshStatus(); refreshRecordStatus(); }, 5000);
+  </script>
+</body>
+</html>
