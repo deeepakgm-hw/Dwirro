@@ -398,3 +398,23 @@ async def api_audio_speak(payload: SpeakPayload):
     try:
         import edge_tts
 
+        comm = edge_tts.Communicate(text, voice)
+        await comm.save(str(mp3_path))
+        if mp3_path.exists() and mp3_path.stat().st_size > 100:
+            src = "ffmpeg:http://127.0.0.1:8090/api/audio/tts.mp3#input=file#audio=pcma/16000"
+            audio_bytes = mp3_path.stat().st_size
+    except Exception:
+        src = None
+
+    # Fallback to offline Windows SAPI if edge-tts is unavailable
+    if not src:
+        wav_path = BASE_DIR / "tts_out.wav"
+        ps_cmd = (
+            "Add-Type -AssemblyName System.Speech; "
+            "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+            f"$s.SetOutputToWaveFile('{str(wav_path)}'); "
+            "$s.Speak([Console]::In.ReadToEnd()); "
+            "$s.Dispose()"
+        )
+        proc = await asyncio.create_subprocess_exec(
+            "powershell", "-NoProfile", "-Command", ps_cmd,
