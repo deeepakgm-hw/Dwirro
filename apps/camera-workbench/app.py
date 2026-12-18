@@ -98,3 +98,23 @@ def miio_hello(ip: str, timeout: float = 1.5) -> dict[str, Any]:
                 "online": True,
                 "rtt_ms": rtt_ms,
                 "did": did,
+                "did_hex": f"0x{did:08x}",
+                "uptime_s": stamp,
+                "token_masked": token_hex == "f" * 32,
+            }
+        return {"online": False, "error": "Invalid miIO header"}
+    except Exception as e:
+        return {"online": False, "error": str(e)}
+    finally:
+        sock.close()
+
+
+def get_miio_device():
+    cfg = load_config()
+    token = (cfg.get("token") or "").strip()
+    if len(token) != 32:
+        raise HTTPException(
+            status_code=400,
+            detail="32-char miIO device token is not configured yet. Set it in the Token panel.",
+        )
+    from miio import Device
