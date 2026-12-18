@@ -343,3 +343,26 @@
             <button class="btn mono" style="min-height:36px;font-size:12px;padding:0 14px" onclick="quickRpc('nas_get_config', '[]')">nas_get_config</button>
           </div>
           <label for="rpc-method" class="lbl">Method</label>
+          <input id="rpc-method" class="mono" value="miIO.info" style="min-height:44px;background:#0A0A0A;border:1px solid #3A3A3A;border-radius:12px;color:#FFFFFF;padding:0 14px;font-size:13px;width:100%" />
+          <label for="rpc-params" class="lbl">Params (JSON)</label>
+          <textarea id="rpc-params" class="mono" rows="2" style="background:#0A0A0A;border:1px solid #3A3A3A;border-radius:12px;color:#FFFFFF;padding:12px 14px;font-size:13px;width:100%;resize:vertical">[]</textarea>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="btn pri" onclick="sendRawRpc()">Send</button>
+            <span style="font-size:12px;color:#A3A3A3">Encrypted with the device token</span>
+          </div>
+          <pre id="rpc-out" class="mono" style="margin:0;background:#000000;border:1px solid #2A2A2A;border-radius:12px;padding:14px;font-size:12px;line-height:1.65;color:#FFFFFF;overflow-x:auto">&gt; Ready</pre>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><h2 class="pt">Spec <em>plate</em></h2></div>
+          <div>
+            <div class="kv"><span>Model</span><span id="sp-model">chuangmi.camera.ipc019</span></div>
+            <div class="kv"><span>Firmware</span><span id="sp-fw">4.0.9_0426</span></div>
+            <div class="kv"><span>IP</span><span id="sp-ip">192.168.0.101</span></div>
+            <div class="kv"><span>DID</span><span id="sp-did">452362411</span></div>
+            <div class="kv"><span>MAC</span><span id="sp-mac">60:7E:A4:61:2D:3F</span></div>
+            <div class="kv"><span>Token</span><span id="sp-token">••••••••••••••••</span></div>
+            <div class="kv"><span>Stream</span><span id="sp-stream">deepak_cam</span></div>
+          </div>
+        </div>
+
