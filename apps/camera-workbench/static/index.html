@@ -136,3 +136,26 @@
           <span id="hd-led" class="led ok"></span>
           <span id="hd-ip">192.168.0.101</span>
           <span id="hd-rtt" style="color:#A3A3A3"></span>
+        </div>
+        <div class="seg" role="group" aria-label="Camera power state">
+          <button id="btn-awake" class="on" aria-pressed="true" onclick="setProp('power', 'on')">Awake</button>
+          <button id="btn-sleep" aria-pressed="false" onclick="setProp('power', 'off')">Sleep</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="pagepad" style="padding:8px 40px 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;margin:0 auto">
+
+      <!-- Section 1: Live View + PTZ + Virtual Webcam -->
+      <section class="g1">
+        <div class="panel" style="padding:14px 14px 18px;gap:14px">
+          <div class="ph" style="padding:6px 8px 0">
+            <h2 class="pt">Live <em>view</em></h2>
+            <div class="seg" role="group" aria-label="Stream transport">
+              <button id="tr-webrtc" class="on" aria-pressed="true" onclick="setTransport('webrtc')">WebRTC</button>
+              <button id="tr-mse" aria-pressed="false" onclick="setTransport('mse')">MSE</button>
+              <button id="tr-rtsp" aria-pressed="false" onclick="setTransport('rtsp')">RTSP</button>
+            </div>
+          </div>
+
+          <div id="viewport-box" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000000;border:1px solid #2A2A2A">
