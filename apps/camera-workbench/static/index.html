@@ -504,3 +504,26 @@
       if (!document.fullscreenElement) el.requestFullscreen?.();
       else document.exitFullscreen?.();
     }
+
+    async function saveGeminiKey() {
+      const k = document.getElementById('gemini-key').value.trim();
+      const r = await fetch('/api/robot/key', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gemini_api_key: k })
+      });
+      const d = await r.json();
+      document.getElementById('robot-out').textContent = JSON.stringify(d, null, 2);
+    }
+
+    function takeSnapshot() {
+      const img = document.getElementById('snapshot-img');
+      const emp = document.getElementById('snapshot-empty');
+      img.onload = () => { img.style.display = 'block'; emp.style.display = 'none'; };
+      img.src = '/api/robot/snapshot?_t=' + Date.now();
+      document.getElementById('robot-out').textContent = 'Captured live JPEG frame from go2rtc.';
+    }
+
+    async function runPatrol() {
+      document.getElementById('robot-out').textContent = 'Running patrol sweep (left → right → center)...';
+      const r = await fetch('/api/robot/patrol', { method: 'POST' });
