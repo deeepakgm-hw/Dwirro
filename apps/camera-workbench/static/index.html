@@ -734,3 +734,26 @@
     async function toggleProp(key) {
       const cur = currentProps[key] || 'off';
       await setProp(key, cur === 'on' ? 'off' : 'on');
+    }
+
+    async function setProp(key, value) {
+      await fetch('/api/miio/prop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, value })
+      });
+      await loadProps();
+    }
+
+    async function sendPtz(direction) {
+      const cap = document.getElementById('ptz-caption');
+      cap.textContent = `Sending ${direction}...`;
+      const r = await fetch('/api/miio/ptz', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ direction })
+      });
+      const d = await r.json();
+      cap.textContent = d.ok
+        ? `set_motor {operation: ${d.operation}} → ${JSON.stringify(d.result)}`
+        : `Error: ${d.detail || JSON.stringify(d)}`;
