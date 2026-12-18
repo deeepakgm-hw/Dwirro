@@ -498,3 +498,23 @@ async def api_agent_chat(payload: AgentChatPayload):
         reply = "Got it, status light is off."
     elif "light on" in low or "led on" in low:
         api_miio_set_prop(PropSetPayload(key="light", value="on"))
+        action = "light:on"
+        reply = "Status light is back on."
+
+    # Conversational AI: Gemini Vision (if key + visual question) or free Pollinations GPT voice assistant
+    if reply is None:
+        cfg = load_config()
+        gemini_key = (cfg.get("gemini_api_key") or "").strip()
+        is_visual = any(k in low for k in ["see", "look", "room", "camera", "front", "photo", "who is"])
+        if gemini_key and is_visual:
+            res = await api_robot_look(LookPayload(prompt=f"Reply warmly and concisely in 1-2 short spoken sentences like a friendly voice assistant: {text}", speak=False))
+            reply = res["description"]
+            action = "gemini_vision"
+        else:
+            agent_history.append({"role": "user", "content": text})
+            messages = [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are Deepak's friendly, warm, intelligent smart-camera voice assistant "
+                        "(like ChatGPT Voice / Google Assistant). Keep every reply natural, conversational, "
