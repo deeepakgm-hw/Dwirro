@@ -638,3 +638,23 @@ async def api_robot_look(payload: LookPayload):
     # 3. Speak answer out of camera speaker
     if payload.speak:
         await api_audio_speak(SpeakPayload(text=answer))
+
+    return {"ok": True, "description": answer, "spoken": payload.speak}
+
+
+@app.websocket("/go2rtc/api/ws")
+async def go2rtc_ws_proxy(websocket: WebSocket):
+    await websocket.accept()
+    cfg = load_config()
+    qs = websocket.url.query
+    ws_base = cfg["go2rtc_url"].replace("http://", "ws://").replace("https://", "wss://")
+    target = f"{ws_base}/api/ws" + (f"?{qs}" if qs else "")
+    try:
+        async with websockets.connect(target) as upstream:
+            async def client_to_up():
+                try:
+                    while True:
+                        msg = await websocket.receive()
+                        if msg.get("type") == "websocket.disconnect":
+                            break
+                        if "text" in msg and msg["text"] is not None:
