@@ -418,3 +418,23 @@ async def api_audio_speak(payload: SpeakPayload):
         )
         proc = await asyncio.create_subprocess_exec(
             "powershell", "-NoProfile", "-Command", ps_cmd,
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        _, stderr = await proc.communicate(input=text.encode("utf-8"))
+        if proc.returncode != 0 or not wav_path.exists():
+            raise HTTPException(status_code=500, detail=f"TTS failed: {stderr.decode(errors='replace')}")
+        src = "ffmpeg:http://127.0.0.1:8090/api/audio/tts.wav#input=file#audio=pcma/16000"
+        audio_bytes = wav_path.stat().st_size
+
+    async with httpx.AsyncClient(timeout=25.0) as client:
+        r = await client.post(
+            f"{cfg['go2rtc_url']}/api/streams",
+            params={"dst": cfg["stream_name"], "src": src},
+        )
+    if r.status_code >= 400:
+        raise HTTPException(status_code=502, detail=f"go2rtc audio push failed: {r.text}")
+    return {"ok": True, "spoken": text, "voice": voice, "bytes": audio_bytes}
+
+
