@@ -711,3 +711,26 @@
           tile.setAttribute('aria-checked', active ? 'true' : 'false');
           tile.querySelector('.s').textContent = String(v).toUpperCase();
         });
+
+        // Night mode segmented control
+        [0, 1, 2].forEach(n => {
+          const b = document.getElementById('nm-' + n);
+          const match = String(currentProps.night_mode) === String(n);
+          b.className = match ? 'on' : '';
+          b.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+
+        // Read-only status
+        ['sdcard_status', 'mini_level', 'max_client', 'improve_program'].forEach(k => {
+          const el = document.getElementById('ro-' + k);
+          if (el) el.textContent = currentProps[k] ?? '--';
+        });
+        if (d.nas) {
+          document.getElementById('ro-nas').textContent = `state=${d.nas.state}, sync=${d.nas.sync_interval}s`;
+        }
+      } catch (e) {}
+    }
+
+    async function toggleProp(key) {
+      const cur = currentProps[key] || 'off';
+      await setProp(key, cur === 'on' ? 'off' : 'on');
