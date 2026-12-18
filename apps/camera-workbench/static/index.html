@@ -573,3 +573,26 @@
           const t = ev.results[i][0].transcript;
           if (ev.results[i].isFinal) finalTranscript += t;
           else interim += t;
+        }
+        const combined = (finalTranscript || interim).trim();
+        document.getElementById('tts-input').value = combined;
+        if (finalTranscript.trim() && !sent) {
+          sent = true;
+          orb.className = 'btn';
+          await sendAgentVoice();
+        }
+      };
+      rec.onerror = (ev) => {
+        orb.className = 'btn';
+        st.textContent = 'Mic error: ' + ev.error;
+      };
+      rec.onend = async () => {
+        orb.className = 'btn';
+        const val = document.getElementById('tts-input').value.trim();
+        if (val && !sent) {
+          sent = true;
+          await sendAgentVoice();
+        }
+      };
+      rec.start();
+    }
