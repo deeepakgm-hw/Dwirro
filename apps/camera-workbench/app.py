@@ -238,3 +238,23 @@ def api_probe_rtsp():
         return {"ok": False, "rtsp_url": rtsp_url, "error": str(e)}
 
 
+@app.post("/api/token")
+def api_save_token(payload: TokenPayload):
+    token = payload.token.strip()
+    if len(token) != 32 or not all(c in "0123456789abcdefABCDEF" for c in token):
+        raise HTTPException(status_code=400, detail="Token must be a 32-character hex string.")
+    cfg = load_config()
+    cfg["token"] = token.lower()
+    if payload.ip:
+        cfg["ip"] = payload.ip.strip()
+    save_config(cfg)
+    return {"saved": True, "ip": cfg["ip"]}
+
+
+@app.get("/api/miio/info")
+def api_miio_info():
+    dev = get_miio_device()
+    try:
+        info = dev.info()
+        return {"ok": True, "info": info.raw}
+    except Exception as e:
