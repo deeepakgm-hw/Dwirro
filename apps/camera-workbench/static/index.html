@@ -182,3 +182,26 @@
             </button>
             <button id="btn-talk" class="btn" onclick="toggleTalk()">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+              2-Way Talk: OFF
+            </button>
+            <button class="btn" onclick="reloadStream()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"></path></svg>
+              Reload
+            </button>
+            <button class="btn" onclick="openGo2rtc()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M17 9a4 4 0 0 1 0 6"></path></svg>
+              go2rtc UI
+            </button>
+            <button class="btn" onclick="toggleFullscreen()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+              Fullscreen
+            </button>
+            <span style="flex:1"></span>
+            <span id="bw-lbl" class="lbl">go2rtc v1.11.0 · cs2+udp</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+          <div class="panel">
+            <div class="ph"><h2 class="pt">Pan <em>&amp;</em> tilt</h2><span id="ptz-status-lbl" class="lbl">set_motor</span></div>
+            <div class="dial">
