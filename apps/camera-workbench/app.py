@@ -338,3 +338,23 @@ def api_record_status():
         "active": record_state["active"],
         "file": record_state["file"],
         "bytes": record_state["bytes"],
+    }
+
+
+@app.post("/api/record/start")
+async def api_record_start():
+    if record_state["active"]:
+        return {"ok": True, "already_recording": True, "file": record_state["file"]}
+    ts = time.strftime("%Y%m%d_%H%M%S")
+    out_path = RECORDINGS_DIR / f"deepak_cam_{ts}.mp4"
+    record_state["active"] = True
+    record_state["file"] = str(out_path)
+    record_state["bytes"] = 0
+    record_state["task"] = asyncio.create_task(_record_worker(out_path))
+    return {"ok": True, "active": True, "file": str(out_path)}
+
+
+@app.post("/api/record/stop")
+async def api_record_stop():
+    record_state["active"] = False
+    t = record_state.get("task")
