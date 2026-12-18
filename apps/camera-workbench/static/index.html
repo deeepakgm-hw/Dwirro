@@ -366,3 +366,26 @@
           </div>
         </div>
 
+        <div class="panel">
+          <div class="ph"><h2 class="pt">Signal <em>paths</em></h2><button class="btn" style="min-height:32px;padding:0 12px;font-size:12px" onclick="scanPorts()">Scan TCP</button></div>
+          <div>
+            <div class="kv" style="align-items:center"><span><span class="mono" style="color:#FFFFFF">UDP 54321</span><br>miIO control</span><span id="led-miio" class="led ok"></span></div>
+            <div class="kv" style="align-items:center"><span><span class="mono" style="color:#FFFFFF">cs2+udp</span><br>P2P media</span><span id="led-cs2" class="led ok"></span></div>
+            <div class="kv" style="align-items:center"><span><span class="mono" style="color:#FFFFFF">1984 · 8554 · 8555</span><br>go2rtc</span><span id="led-go2rtc" class="led ok"></span></div>
+            <div class="kv" style="align-items:center"><span><span class="mono" style="color:#FFFFFF">8090</span><br>Workbench, local only</span><span class="led ok"></span></div>
+          </div>
+          <div id="port-note" style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:#A3A3A3">
+            <span class="led on" style="margin-top:4px"></span>
+            <span>Camera TCP ports are closed on stock firmware. A root shell needs the UART pads.</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mono" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 4px;font-size:12px;color:#A3A3A3">
+        <span style="display:flex;align-items:center;gap:10px"><span class="led ok"></span>launcher.py · polling every 5 s · follows DHCP changes</span>
+        <span>127.0.0.1:8090</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
