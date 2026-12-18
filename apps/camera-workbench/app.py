@@ -618,3 +618,23 @@ async def api_robot_look(payload: LookPayload):
                 {"text": payload.prompt},
                 {"inline_data": {"mime_type": "image/jpeg", "data": b64_img}},
             ]
+        }]
+    }
+    async with httpx.AsyncClient(timeout=25.0) as client:
+        gr = await client.post(gemini_url, json=body)
+    if gr.status_code != 200:
+        raise HTTPException(status_code=502, detail=f"Gemini API error: {gr.text}")
+    data = gr.json()
+    answer = (
+        data.get("candidates", [{}])[0]
+        .get("content", {})
+        .get("parts", [{}])[0]
+        .get("text", "")
+        .strip()
+    )
+    if not answer:
+        raise HTTPException(status_code=502, detail="Empty response from Gemini Vision.")
+
+    # 3. Speak answer out of camera speaker
+    if payload.speak:
+        await api_audio_speak(SpeakPayload(text=answer))
