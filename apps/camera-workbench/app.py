@@ -318,3 +318,23 @@ async def _record_worker(out_path: Path):
     cfg = load_config()
     url = f"{cfg['go2rtc_url']}/api/stream.mp4?src={cfg['stream_name']}"
     try:
+        async with httpx.AsyncClient(timeout=None) as client:
+            async with client.stream("GET", url) as resp:
+                with out_path.open("wb") as f:
+                    async for chunk in resp.aiter_bytes(chunk_size=65536):
+                        if not record_state["active"]:
+                            break
+                        f.write(chunk)
+                        record_state["bytes"] += len(chunk)
+    except asyncio.CancelledError:
+        pass
+    finally:
+        record_state["active"] = False
+
+
+@app.get("/api/record/status")
+def api_record_status():
+    return {
+        "active": record_state["active"],
+        "file": record_state["file"],
+        "bytes": record_state["bytes"],
