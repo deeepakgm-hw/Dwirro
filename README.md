@@ -9,6 +9,7 @@
 ```text
 ai-personal-platform/
 â”œâ”€â”€ apps/
+â”‚   â”œâ”€â”€ camera-workbench/        # Mi Cam Reverse-Engineering Workbench (FastAPI + go2rtc + Voice/Robot Agent)
 â”‚   â”œâ”€â”€ mobile/                  # React Native mobile application (placeholder)
 â”‚   â””â”€â”€ web/                     # React + Vite web dashboard (placeholder)
 â”œâ”€â”€ services/
@@ -43,6 +44,7 @@ ai-personal-platform/
 â”‚   â”œâ”€â”€ shared-types/            # @aip/shared-types: Common DTOs, payload schemas, error codes
 â”‚   â”œâ”€â”€ shared-utils/            # @aip/shared-utils: Cross-cutting helper functions
 â”‚   â”œâ”€â”€ security/                # @aip/security: Field encryption, redaction, injection defense
+â”‚   â”œâ”€â”€ tools/                   # @aip/tools: Calendar, Email, Web, Memory, CameraWorkbenchClient
 â”‚   â””â”€â”€ logger/                  # @aip/logger: Standardized structured Pino logger
 â”œâ”€â”€ prisma/
 â”‚   â”œâ”€â”€ schema.prisma            # PostgreSQL datasource and Prisma client generator
@@ -143,6 +145,20 @@ Sample response:
   "uptime": 12.34
 }
 ```
+
+---
+
+## Physical Camera Body (`apps/camera-workbench`)
+
+Dwirro integrates with Xiaomi/Chuangmi PTZ cameras (`chuangmi.camera.ipc019`, firmware `4.0.9_0426`) as a local hardware body over Wi-Fi (`miIO` UDP `54321` + `cs2+udp` via `go2rtc`):
+
+- **Monochrome Portal (`apps/camera-workbench/static/index.html`):** Live WebRTC/MSE/RTSP stream, instant 0 ms mic mute/unmute, 2-Way Talkback, PTZ dial (`set_motor`), Switchboard (`get_prop`/`set_*`), on-demand `.mp4` recording, and raw `miIO` JSON-RPC console.
+- **Voice Agent (`POST /api/agent/chat` & `/api/audio/speak`):** Hands-free browser speech recognition + free `edge-tts` neural voices (`Ava`, `Andrew`, `Brian`, `Neerja`) + Pollinations/Gemini Vision responses played on the camera speaker.
+- **Robot Agent (`/api/robot/snapshot`, `/api/robot/patrol`, `/api/robot/look`):** Live JPEG frame capture, automated PTZ patrol sweeps, and AI vision-to-speech.
+- **Auto-Discovery & Remote Tunnel:** `launcher.py` polls `miIO` UDP `54321` every 5 s, tracks DHCP IP changes, and `Start_Public_Tunnel.bat` exposes an isolated Cloudflare HTTPS tunnel.
+- **TypeScript Tool Adapter (`@aip/tools`):** Import `CameraWorkbenchClient` from `packages/tools/src/camera` to control PTZ, speak, patrol, and query status from Dwirro services.
+
+See [`apps/camera-workbench/README.md`](apps/camera-workbench/README.md) for local setup.
 
 ---
 
