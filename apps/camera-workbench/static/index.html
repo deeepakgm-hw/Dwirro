@@ -389,3 +389,26 @@
   </div>
 
   <script>
+    let currentProps = {};
+    let currentTransport = 'webrtc';
+    let camMicMuted = true;
+    let talkEnabled = false;
+    let isRecording = false;
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    async function refreshRecordStatus() {
+      try {
+        const r = await fetch('/api/record/status');
+        const d = await r.json();
+        isRecording = !!d.active;
+        const btn = document.getElementById('btn-record');
+        const dot = document.getElementById('rec-dot');
+        const lbl = document.getElementById('rec-lbl');
+        if (isRecording) {
+          btn.className = 'btn pri';
