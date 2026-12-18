@@ -6,3 +6,4 @@ export * from './weather/index.js';
 export * from './time/index.js';
 export * from './memory/index.js';
 export * from './web/index.js';
+export * from './camera/index.js';
