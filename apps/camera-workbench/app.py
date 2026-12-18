@@ -598,3 +598,23 @@ async def api_robot_look(payload: LookPayload):
 
     cfg = load_config()
     api_key = (cfg.get("gemini_api_key") or "").strip()
+    if not api_key:
+        raise HTTPException(status_code=400, detail="Gemini API key not set. Save it in the Robot Agent panel first.")
+
+    # 1. Capture live frame
+    url = f"{cfg['go2rtc_url']}/api/frame.jpeg?src={cfg['stream_name']}"
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        r = await client.get(url)
+    if r.status_code != 200 or len(r.content) < 500:
+        raise HTTPException(status_code=502, detail="Failed to capture frame from camera.")
+    (SNAPSHOTS_DIR / "latest.jpg").write_bytes(r.content)
+    b64_img = base64.b64encode(r.content).decode("ascii")
+
+    # 2. Ask Gemini Vision
+    gemini_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    body = {
+        "contents": [{
+            "parts": [
+                {"text": payload.prompt},
+                {"inline_data": {"mime_type": "image/jpeg", "data": b64_img}},
+            ]
