@@ -478,3 +478,23 @@ async def api_agent_chat(payload: AgentChatPayload):
         reply = "All done! I just finished a patrol sweep around the room."
     elif "sleep" in low or "power off" in low:
         api_miio_set_prop(PropSetPayload(key="power", value="off"))
+        action = "power:off"
+        reply = "Going into sleep mode. Just say wake up whenever you need me."
+    elif "wake" in low or "power on" in low:
+        api_miio_set_prop(PropSetPayload(key="power", value="on"))
+        action = "power:on"
+        reply = "I'm awake and ready! How can I help?"
+    elif "night mode on" in low or "night vision on" in low:
+        api_miio_set_prop(PropSetPayload(key="night_mode", value=2))
+        action = "night_mode:2"
+        reply = "Night vision is now on."
+    elif "night mode off" in low or "night vision off" in low:
+        api_miio_set_prop(PropSetPayload(key="night_mode", value=1))
+        action = "night_mode:1"
+        reply = "Night vision is turned off."
+    elif "light off" in low or "led off" in low:
+        api_miio_set_prop(PropSetPayload(key="light", value="off"))
+        action = "light:off"
+        reply = "Got it, status light is off."
+    elif "light on" in low or "led on" in low:
+        api_miio_set_prop(PropSetPayload(key="light", value="on"))
