@@ -1,0 +1,9 @@
+{
+  "name": "@aip/camera-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "uvicorn app:app --host 0.0.0.0 --port 8090",
+    "launcher": "python launcher.py"
+  }
+}
