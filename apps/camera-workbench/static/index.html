@@ -251,3 +251,26 @@
           </div>
 
           <div class="panel" style="gap:12px">
+            <div class="ph"><h2 class="pt">Virtual <em>webcam</em></h2></div>
+            <div id="rtsp-url-box" class="mono" style="background:#000000;border:1px solid #2A2A2A;border-radius:12px;padding:12px 14px;font-size:12px;word-break:break-all;color:#FFFFFF">rtsp://127.0.0.1:8554/deepak_cam</div>
+            <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+              <span style="font-size:12px;color:#A3A3A3;line-height:1.5;flex:1;min-width:160px">VLC, or OBS Media Source → Start Virtual Camera.</span>
+              <button id="btn-copy-rtsp" class="btn pri" onclick="copyRtsp()">Copy URL</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Switchboard + Read-only -->
+      <section class="g2">
+        <div class="panel">
+          <div class="ph"><h2 class="pt">Switch<em>board</em></h2><span class="lbl">get_prop / set_*</span></div>
+          <div class="tg" id="switch-grid">
+            <button class="tile" data-key="power" role="switch" aria-checked="false" onclick="toggleProp('power')"><span class="tl"><span class="k">power</span><span class="led"></span></span><span class="s">--</span></button>
+            <button class="tile" data-key="light" role="switch" aria-checked="false" onclick="toggleProp('light')"><span class="tl"><span class="k">light</span><span class="led"></span></span><span class="s">--</span></button>
+            <button class="tile" data-key="motion_record" role="switch" aria-checked="false" onclick="toggleProp('motion_record')"><span class="tl"><span class="k">motion_record</span><span class="led"></span></span><span class="s">--</span></button>
+            <button class="tile" data-key="flip" role="switch" aria-checked="false" onclick="toggleProp('flip')"><span class="tl"><span class="k">flip</span><span class="led"></span></span><span class="s">--</span></button>
+            <button class="tile" data-key="wdr" role="switch" aria-checked="false" onclick="toggleProp('wdr')"><span class="tl"><span class="k">wdr</span><span class="led"></span></span><span class="s">--</span></button>
+            <button class="tile" data-key="watermark" role="switch" aria-checked="false" onclick="toggleProp('watermark')"><span class="tl"><span class="k">watermark</span><span class="led"></span></span><span class="s">--</span></button>
+            <button class="tile" data-key="track" role="switch" aria-checked="false" onclick="toggleProp('track')"><span class="tl"><span class="k">track</span><span class="led"></span></span><span class="s">--</span></button>
+            <button class="tile" data-key="full_color" role="switch" aria-checked="false" onclick="toggleProp('full_color')"><span class="tl"><span class="k">full_color</span><span class="led"></span></span><span class="s">--</span></button>
