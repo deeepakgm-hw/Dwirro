@@ -550,3 +550,26 @@
     }
 
     function startVoiceAgent() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const st = document.getElementById('tts-status');
+      const orb = document.getElementById('btn-voice-orb');
+      if (!SR) {
+        st.textContent = 'SpeechRecognition not supported in this browser; type your command instead.';
+        return;
+      }
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      rec.continuous = false;
+      rec.interimResults = true;
+      let finalTranscript = '';
+      let sent = false;
+
+      orb.className = 'btn pri';
+      st.textContent = 'Listening... speak now.';
+
+      rec.onresult = async (ev) => {
+        let interim = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) finalTranscript += t;
+          else interim += t;
