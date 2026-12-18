@@ -67,3 +67,26 @@
       border-radius: 14px;
       border: 1px solid #2A2A2A;
       background: #000000;
+      color: #FFFFFF;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .tile:hover { border-color: #6A6A6A; }
+    .tile.on { background: #FFFFFF; border-color: #FFFFFF; color: #000000; }
+    .tile .k { font: 500 13px 'JetBrains Mono', monospace; }
+    .tile .s { font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #A3A3A3; }
+    .tile.on .s { color: #000000; }
+    .tile.on .led { background: #000000; box-shadow: none; }
+    .tl { display: flex; justify-content: space-between; align-items: center; }
+    .kv { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #2A2A2A; font-size: 13px; }
+    .kv:last-child { border-bottom: 0; }
+    .kv span:first-child { color: #A3A3A3; }
+    .kv span:last-child { color: #FFFFFF; font-family: 'JetBrains Mono', monospace; text-align: right; word-break: break-all; }
+    .dial { position: relative; width: 260px; height: 260px; margin: 4px auto; }
+    .dial button {
+      position: absolute;
+      width: 56px;
