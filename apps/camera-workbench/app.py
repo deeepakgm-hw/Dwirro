@@ -438,3 +438,23 @@ async def api_audio_speak(payload: SpeakPayload):
     return {"ok": True, "spoken": text, "voice": voice, "bytes": audio_bytes}
 
 
+@app.post("/api/agent/chat")
+async def api_agent_chat(payload: AgentChatPayload):
+    text = (payload.text or "").strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Prompt cannot be empty.")
+    low = text.lower()
+    reply = None
+    action = None
+
+    # Local robot action intents
+    if any(k in low for k in ["turn left", "look left", "pan left"]):
+        api_miio_ptz(PtzPayload(direction="left"))
+        await asyncio.sleep(0.5)
+        api_miio_ptz(PtzPayload(direction="stop"))
+        action = "ptz:left"
+        reply = "Sure, panning left now."
+    elif any(k in low for k in ["turn right", "look right", "pan right"]):
+        api_miio_ptz(PtzPayload(direction="right"))
+        await asyncio.sleep(0.5)
+        api_miio_ptz(PtzPayload(direction="stop"))
