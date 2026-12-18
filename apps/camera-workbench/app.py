@@ -258,3 +258,23 @@ def api_miio_info():
         info = dev.info()
         return {"ok": True, "info": info.raw}
     except Exception as e:
+        raise HTTPException(status_code=502, detail=str(e))
+
+
+@app.get("/api/miio/props")
+def api_miio_props():
+    dev = get_miio_device()
+    try:
+        vals = dev.raw_command("get_prop", VERIFIED_PROPS)
+        props = dict(zip(VERIFIED_PROPS, vals))
+        nas = None
+        try:
+            nas = dev.raw_command("nas_get_config", [])
+        except Exception:
+            pass
+        return {"ok": True, "props": props, "nas": nas}
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=str(e))
+
+
+@app.post("/api/miio/prop")
