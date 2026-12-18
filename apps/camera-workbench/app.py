@@ -378,3 +378,23 @@ def api_audio_tts_mp3():
 @app.get("/api/audio/tts.wav")
 def api_audio_tts_wav():
     wav_path = BASE_DIR / "tts_out.wav"
+    if not wav_path.exists():
+        raise HTTPException(status_code=404, detail="No TTS audio generated yet.")
+    return FileResponse(wav_path, media_type="audio/wav")
+
+
+@app.post("/api/audio/speak")
+async def api_audio_speak(payload: SpeakPayload):
+    text = (payload.text or "").strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Text cannot be empty.")
+    cfg = load_config()
+    voice = (payload.voice or "en-IN-NeerjaNeural").strip()
+    mp3_path = BASE_DIR / "tts_out.mp3"
+    src = None
+    audio_bytes = 0
+
+    # Try free Microsoft Edge Neural Voice first
+    try:
+        import edge_tts
+
