@@ -578,3 +578,23 @@ async def api_robot_patrol():
     dev = get_miio_device()
     steps_seq = [
         ("left", 1, 0.8),
+        ("stop", 0, 0.6),
+        ("right", 2, 1.6),
+        ("stop", 0, 0.6),
+        ("left", 1, 0.8),
+        ("stop", 0, 0.2),
+    ]
+    log = []
+    for name, op, delay in steps_seq:
+        dev.raw_command("set_motor", {"operation": op})
+        log.append(name)
+        await asyncio.sleep(delay)
+    return {"ok": True, "sequence": log}
+
+
+@app.post("/api/robot/look")
+async def api_robot_look(payload: LookPayload):
+    import base64
+
+    cfg = load_config()
+    api_key = (cfg.get("gemini_api_key") or "").strip()
