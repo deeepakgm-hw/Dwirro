@@ -58,3 +58,23 @@ VERIFIED_PROPS = [
 
 SETTER_MAP = {
     "power": "set_power",
+    "light": "set_light",
+    "night_mode": "set_night_mode",
+    "motion_record": "set_motion_record",
+    "flip": "set_flip",
+    "wdr": "set_wdr",
+    "watermark": "set_watermark",
+    "track": "set_track",
+    "full_color": "set_full_color",
+}
+
+
+def load_config() -> dict[str, Any]:
+    if CONFIG_PATH.exists():
+        data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        return {**DEFAULT_CONFIG, **data}
+    CONFIG_PATH.write_text(json.dumps(DEFAULT_CONFIG, indent=2), encoding="utf-8")
+    return dict(DEFAULT_CONFIG)
+
+
+def save_config(cfg: dict[str, Any]) -> None:
