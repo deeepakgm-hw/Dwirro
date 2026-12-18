@@ -9,3 +9,6 @@ Integrates Xiaomi `chuangmi.camera.ipc019` (`4.0.9_0426`) into Dwirro as a physi
 - Free neural Voice Agent (`edge-tts` + `SpeechRecognition` + Pollinations/Gemini)
 - On-demand `.mp4` recording & JPEG snapshots
 
+## Setup
+1. Copy `config.example.json` to `config.json` and set your 32-char `miIO` token.
+2. Place `go2rtc_windows_amd64.exe` and `ffmpeg.exe` in `bin/`.
