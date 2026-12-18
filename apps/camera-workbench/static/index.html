@@ -757,3 +757,26 @@
       cap.textContent = d.ok
         ? `set_motor {operation: ${d.operation}} → ${JSON.stringify(d.result)}`
         : `Error: ${d.detail || JSON.stringify(d)}`;
+    }
+
+    async function saveToken() {
+      const token = document.getElementById('token-input').value.trim();
+      const r = await fetch('/api/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token })
+      });
+      const d = await r.json();
+      document.getElementById('rpc-out').textContent = JSON.stringify(d, null, 2);
+      refreshStatus();
+      loadProps();
+    }
+
+    function quickRpc(method, paramsStr) {
+      document.getElementById('rpc-method').value = method;
+      document.getElementById('rpc-params').value = paramsStr;
+      sendRawRpc();
+    }
+
+    async function sendRawRpc() {
+      const method = document.getElementById('rpc-method').value.trim();
