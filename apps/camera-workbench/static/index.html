@@ -458,3 +458,26 @@
 
     function toggleTalk() {
       talkEnabled = !talkEnabled;
+      const btn = document.getElementById('btn-talk');
+      btn.className = talkEnabled ? 'btn pri' : 'btn';
+      btn.innerHTML = btn.innerHTML.replace(/2-Way Talk: (ON|OFF)/, `2-Way Talk: ${talkEnabled ? 'ON' : 'OFF'}`);
+      if (talkEnabled && currentTransport !== 'webrtc') {
+        setTransport('webrtc');
+      } else {
+        reloadStream();
+      }
+    }
+
+    function setTransport(mode) {
+      currentTransport = mode;
+      ['webrtc', 'mse', 'rtsp'].forEach(m => {
+        const b = document.getElementById('tr-' + m);
+        b.className = m === mode ? 'on' : '';
+        b.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+      });
+      const frame = document.getElementById('stream-frame');
+      const sdpBox = document.getElementById('rtsp-sdp-box');
+      if (mode === 'rtsp') {
+        frame.style.display = 'none';
+        sdpBox.style.display = 'block';
+        probeRtsp();
