@@ -138,3 +138,23 @@ class MiioCommandPayload(BaseModel):
 
 class PtzPayload(BaseModel):
     direction: str
+
+
+class PropSetPayload(BaseModel):
+    key: str
+    value: Any
+
+
+class SpeakPayload(BaseModel):
+    text: str
+    voice: str = "en-US-AvaMultilingualNeural"
+
+
+class AgentChatPayload(BaseModel):
+    text: str
+    voice: str = "en-US-AvaMultilingualNeural"
+
+
+agent_history: list[dict[str, str]] = []
+
+
