@@ -15,3 +15,5 @@ Integrates Xiaomi `chuangmi.camera.ipc019` (`4.0.9_0426`) into Dwirro as a physi
 3. Copy `bin/go2rtc.example.yaml` to `bin/go2rtc.yaml` and link your Xiaomi account.
 4. Run `Start_MiCam_Workbench.bat` or `Start_Public_Tunnel.bat`.
 
+## Dwirro Integration
+Use `CameraWorkbenchClient` from `@aip/tools` (`packages/tools/src/camera`) to connect Dwirro's AI core to the physical camera.
