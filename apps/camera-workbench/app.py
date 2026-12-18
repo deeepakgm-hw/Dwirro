@@ -678,3 +678,27 @@ async def go2rtc_ws_proxy(websocket: WebSocket):
     except Exception:
         pass
     finally:
+        try:
+            await websocket.close()
+        except Exception:
+            pass
+
+
+@app.api_route("/go2rtc/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def go2rtc_http_proxy(path: str, request: Request):
+    cfg = load_config()
+    qs = request.url.query
+    target = f"{cfg['go2rtc_url']}/{path}" + (f"?{qs}" if qs else "")
+    body = await request.body()
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        r = await client.request(
+            request.method,
+            target,
+            content=body if body else None,
+            headers={k: v for k, v in request.headers.items() if k.lower() not in ("host", "content-length")},
+        )
+    return Response(
+        content=r.content,
+        status_code=r.status_code,
+        media_type=r.headers.get("content-type"),
+    )
