@@ -558,3 +558,23 @@ def api_robot_save_key(payload: RobotKeyPayload):
     cfg["gemini_api_key"] = payload.gemini_api_key.strip()
     save_config(cfg)
     return {"saved": True, "has_key": bool(cfg["gemini_api_key"])}
+
+
+@app.get("/api/robot/snapshot")
+async def api_robot_snapshot():
+    cfg = load_config()
+    url = f"{cfg['go2rtc_url']}/api/frame.jpeg?src={cfg['stream_name']}"
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        r = await client.get(url)
+    if r.status_code != 200 or len(r.content) < 500:
+        raise HTTPException(status_code=502, detail=f"Failed to capture JPEG frame (status={r.status_code}, bytes={len(r.content)})")
+    out = SNAPSHOTS_DIR / "latest.jpg"
+    out.write_bytes(r.content)
+    return Response(content=r.content, media_type="image/jpeg")
+
+
+@app.post("/api/robot/patrol")
+async def api_robot_patrol():
+    dev = get_miio_device()
+    steps_seq = [
+        ("left", 1, 0.8),
