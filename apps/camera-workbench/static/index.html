@@ -274,3 +274,26 @@
             <button class="tile" data-key="watermark" role="switch" aria-checked="false" onclick="toggleProp('watermark')"><span class="tl"><span class="k">watermark</span><span class="led"></span></span><span class="s">--</span></button>
             <button class="tile" data-key="track" role="switch" aria-checked="false" onclick="toggleProp('track')"><span class="tl"><span class="k">track</span><span class="led"></span></span><span class="s">--</span></button>
             <button class="tile" data-key="full_color" role="switch" aria-checked="false" onclick="toggleProp('full_color')"><span class="tl"><span class="k">full_color</span><span class="led"></span></span><span class="s">--</span></button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px dashed #2A2A2A;padding-top:16px">
+            <div>
+              <div class="mono" style="font-size:13px">night_mode</div>
+              <div class="lbl" style="margin-top:6px">0 auto · 1 off · 2 on</div>
+            </div>
+            <div class="seg" role="group" aria-label="night_mode">
+              <button id="nm-0" onclick="setProp('night_mode', 0)">0</button>
+              <button id="nm-1" onclick="setProp('night_mode', 1)">1</button>
+              <button id="nm-2" onclick="setProp('night_mode', 2)">2</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><h2 class="pt">Read-<em>only</em></h2><span class="lbl">status</span></div>
+          <div>
+            <div class="kv"><span>sdcard_status</span><span id="ro-sdcard_status">--</span></div>
+            <div class="kv"><span>mini_level</span><span id="ro-mini_level">--</span></div>
+            <div class="kv"><span>max_client</span><span id="ro-max_client">--</span></div>
+            <div class="kv"><span>improve_program</span><span id="ro-improve_program">--</span></div>
+            <div class="kv"><span>nas_get_config</span><span id="ro-nas">--</span></div>
