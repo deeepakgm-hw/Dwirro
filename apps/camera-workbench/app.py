@@ -658,3 +658,23 @@ async def go2rtc_ws_proxy(websocket: WebSocket):
                         if msg.get("type") == "websocket.disconnect":
                             break
                         if "text" in msg and msg["text"] is not None:
+                            await upstream.send(msg["text"])
+                        elif "bytes" in msg and msg["bytes"] is not None:
+                            await upstream.send(msg["bytes"])
+                except WebSocketDisconnect:
+                    pass
+
+            async def up_to_client():
+                try:
+                    async for data in upstream:
+                        if isinstance(data, bytes):
+                            await websocket.send_bytes(data)
+                        else:
+                            await websocket.send_text(data)
+                except Exception:
+                    pass
+
+            await asyncio.gather(client_to_up(), up_to_client(), return_exceptions=True)
+    except Exception:
+        pass
+    finally:
