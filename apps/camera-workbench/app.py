@@ -78,3 +78,23 @@ def load_config() -> dict[str, Any]:
 
 
 def save_config(cfg: dict[str, Any]) -> None:
+    CONFIG_PATH.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+
+def miio_hello(ip: str, timeout: float = 1.5) -> dict[str, Any]:
+    hello = bytes.fromhex("21310020" + "f" * 56)
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    sock.settimeout(timeout)
+    t0 = time.perf_counter()
+    try:
+        sock.sendto(hello, (ip, 54321))
+        data, _ = sock.recvfrom(1024)
+        rtt_ms = round((time.perf_counter() - t0) * 1000, 2)
+        if len(data) >= 32 and data[:2] == b"\x21\x31":
+            did = struct.unpack(">I", data[8:12])[0]
+            stamp = struct.unpack(">I", data[12:16])[0]
+            token_hex = data[16:32].hex()
+            return {
+                "online": True,
+                "rtt_ms": rtt_ms,
+                "did": did,
