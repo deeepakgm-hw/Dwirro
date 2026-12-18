@@ -278,3 +278,23 @@ def api_miio_props():
 
 
 @app.post("/api/miio/prop")
+def api_miio_set_prop(payload: PropSetPayload):
+    if payload.key not in SETTER_MAP:
+        raise HTTPException(status_code=400, detail=f"Unsupported property: {payload.key}")
+    dev = get_miio_device()
+    method = SETTER_MAP[payload.key]
+    try:
+        res = dev.raw_command(method, [payload.value])
+        return {"ok": True, "method": method, "value": payload.value, "result": res}
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=str(e))
+
+
+@app.post("/api/miio/command")
+def api_miio_command(payload: MiioCommandPayload):
+    dev = get_miio_device()
+    try:
+        res = dev.raw_command(payload.method, payload.params)
+        return {"ok": True, "method": payload.method, "result": res}
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=str(e))
