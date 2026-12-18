@@ -118,3 +118,23 @@ def get_miio_device():
             detail="32-char miIO device token is not configured yet. Set it in the Token panel.",
         )
     from miio import Device
+
+    return Device(ip=cfg["ip"], token=token)
+
+
+app = FastAPI(title="Mi Cam Reverse-Engineering Workbench")
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+class TokenPayload(BaseModel):
+    token: str
+    ip: Optional[str] = None
+
+
+class MiioCommandPayload(BaseModel):
+    method: str
+    params: Any = []
+
+
+class PtzPayload(BaseModel):
+    direction: str
