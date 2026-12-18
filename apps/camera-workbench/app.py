@@ -38,3 +38,23 @@ DEFAULT_CONFIG = {
     "rtsp_port": 8554,
     "token": "",
     "gemini_api_key": "",
+}
+
+VERIFIED_PROPS = [
+    "power",
+    "light",
+    "night_mode",
+    "motion_record",
+    "flip",
+    "wdr",
+    "watermark",
+    "sdcard_status",
+    "track",
+    "full_color",
+    "improve_program",
+    "max_client",
+    "mini_level",
+]
+
+SETTER_MAP = {
+    "power": "set_power",
