@@ -158,3 +158,23 @@ class AgentChatPayload(BaseModel):
 agent_history: list[dict[str, str]] = []
 
 
+class RobotKeyPayload(BaseModel):
+    gemini_api_key: str
+
+
+class LookPayload(BaseModel):
+    prompt: str = "Briefly describe what you see in 1 or 2 short sentences as a helpful home robot."
+    speak: bool = True
+
+
+@app.get("/")
+def index():
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/api/status")
+async def api_status():
+    cfg = load_config()
+    probe = miio_hello(cfg["ip"])
+    go2rtc_info = {"online": False, "streams": {}}
+    try:
