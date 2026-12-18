@@ -297,3 +297,26 @@
             <div class="kv"><span>max_client</span><span id="ro-max_client">--</span></div>
             <div class="kv"><span>improve_program</span><span id="ro-improve_program">--</span></div>
             <div class="kv"><span>nas_get_config</span><span id="ro-nas">--</span></div>
+          </div>
+          <button class="btn" style="align-self:flex-start" onclick="loadProps()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"></path></svg>
+            Refresh
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 2.5: Robot Agent Mode -->
+      <section class="panel">
+        <div class="ph">
+          <h2 class="pt">Robot <em>agent</em></h2>
+          <span class="lbl">Vision · Patrol · Voice Loop</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" onclick="takeSnapshot()">Snapshot</button>
+              <button class="btn" onclick="runPatrol()">Patrol Sweep</button>
+              <button class="btn pri" onclick="robotLook()">Look &amp; Speak (AI)</button>
+            </div>
+            <input id="robot-prompt" class="mono" value="Briefly describe what you see in 1 or 2 short sentences as a helpful home robot." style="min-height:40px;background:#000;border:1px solid #3A3A3A;border-radius:12px;color:#fff;padding:0 12px;font-size:12px;width:100%" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
