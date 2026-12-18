@@ -596,3 +596,26 @@
       };
       rec.start();
     }
+
+    async function sendAgentVoice() {
+      const inp = document.getElementById('tts-input');
+      const st = document.getElementById('tts-status');
+      const voice = document.getElementById('voice-select').value;
+      const text = inp.value.trim();
+      if (!text) return;
+      st.textContent = 'Agent thinking & speaking on camera...';
+      try {
+        const r = await fetch('/api/agent/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, voice })
+        });
+        const d = await r.json();
+        st.textContent = d.ok ? `[${d.action}] "${d.reply}"` : `Error: ${d.detail || JSON.stringify(d)}`;
+      } catch (e) {
+        st.textContent = 'Error: ' + e;
+      }
+    }
+
+    async function speakToCam() {
+      const inp = document.getElementById('tts-input');
