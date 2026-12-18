@@ -481,3 +481,26 @@
         frame.style.display = 'none';
         sdpBox.style.display = 'block';
         probeRtsp();
+      } else {
+        sdpBox.style.display = 'none';
+        frame.style.display = 'block';
+        const tracks = ['video', 'audio'];
+        if (mode === 'webrtc' && talkEnabled) tracks.push('microphone');
+        frame.onload = () => { setTimeout(applyIframeMute, 250); setTimeout(applyIframeMute, 1000); };
+        frame.src = `/go2rtc/stream.html?src=deepak_cam&mode=${mode}&media=${tracks.join('+')}&_t=${Date.now()}`;
+      }
+    }
+
+    function reloadStream() {
+      setTransport(currentTransport);
+    }
+
+    function openGo2rtc() {
+      window.open('/go2rtc/', '_blank');
+    }
+
+    function toggleFullscreen() {
+      const el = document.getElementById('viewport-box');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
