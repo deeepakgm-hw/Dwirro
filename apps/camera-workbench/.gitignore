@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+config.json
+bin/*.exe
+bin/go2rtc.yaml
+recordings/
+snapshots/
+tts_out.*
