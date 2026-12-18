@@ -412,3 +412,26 @@
         const lbl = document.getElementById('rec-lbl');
         if (isRecording) {
           btn.className = 'btn pri';
+          dot.className = 'led err';
+          lbl.textContent = `Stop Rec (${(d.bytes / (1024*1024)).toFixed(1)} MB)`;
+        } else {
+          btn.className = 'btn';
+          dot.className = 'led';
+          lbl.textContent = 'Record';
+        }
+      } catch (e) {}
+    }
+
+    async function toggleRecord() {
+      const ep = isRecording ? '/api/record/stop' : '/api/record/start';
+      const r = await fetch(ep, { method: 'POST' });
+      const d = await r.json();
+      await refreshRecordStatus();
+      if (!d.active && d.file) {
+        document.getElementById('rtsp-out').textContent = `Saved recording: ${d.file} (${(d.bytes / (1024*1024)).toFixed(2)} MB)`;
+      }
+    }
+
+    function applyIframeMute() {
+      try {
+        const frame = document.getElementById('stream-frame');
