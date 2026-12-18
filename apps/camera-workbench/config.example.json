@@ -1,0 +1,11 @@
+{
+  "ip": "192.168.0.101",
+  "did": 452362411,
+  "mac": "60:7E:A4:61:2D:3F",
+  "model": "chuangmi.camera.ipc019",
+  "stream_name": "deepak_cam",
+  "go2rtc_url": "http://127.0.0.1:1984",
+  "rtsp_port": 8554,
+  "token": "YOUR_32_CHAR_HEX_MIIO_TOKEN",
+  "gemini_api_key": ""
+}
